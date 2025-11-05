@@ -1,17 +1,15 @@
 import rehypeStringify from "rehype-stringify";
-import remarkParse from "remark-parse";
-import remarkRehype from "remark-rehype";
 import { unified } from "unified";
-import markdown from "./diary.md?raw";
+import originalHtml from "./diary.html?raw";
 import rehypeShiki from "@shikijs/rehype";
+import rehypeParse from "rehype-parse";
 
 const html = await unified()
-  .use(remarkParse)     // Markdownからmastに変換
-  .use(remarkRehype)    // mastからhastに変換
-  .use(rehypeShiki, {
+  .use(rehypeParse)     // HTMLからhastに変換
+  .use(rehypeShiki, {   // シンタックスハイライト
     theme: 'plastic',
   })
   .use(rehypeStringify) // hastからHTML文字列に変換
-  .process(markdown);
+  .process(originalHtml);
 
 document.querySelector('#app')!.innerHTML = String(html);
