@@ -5,7 +5,9 @@ import rehypeShiki from "@shikijs/rehype";
 import rehypeParse from "rehype-parse";
 
 const html = await unified()
-  .use(rehypeParse)     // HTMLからhastに変換
+  .use(rehypeParse, {   // HTMLからhastに変換
+    fragment: true        // HTMLを断片として処理
+  })
   .use(rehypeShiki, {   // シンタックスハイライト
     theme: 'plastic',
   })
